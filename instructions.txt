@@ -1,0 +1,30 @@
+http://localhost:8080/hello
+http://localhost:8080/actuator/prometheus
+
+//start prometheus
+docker compose up -d
+
+//verify prometheus
+http://localhost:9090
+run:
+up
+up{job="springboot"} 1
+
+
+//verify grafana
+http://localhost:3000 (admin/admin)
+
+//Add prometheus data source
+Connections
+  → Data Sources
+      → Add Data Source
+      ->Prometheus (put http://prometheus:9090)
+
+
+Create Dashboard → Add Visualization
+Add query in Code mode:-
+jvm_memory_used_bytes
+http_server_requests_seconds_count
+process_cpu_usage
+jvm_threads_live_threads
+rate(http_server_requests_seconds_count[1m]) // GET http://localhost:8080/hello again and again
